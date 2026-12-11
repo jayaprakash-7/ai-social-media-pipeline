@@ -1,0 +1,272 @@
+{
+    "name": "Telegram Social Content Assistant",
+    "flow": [
+        {
+            "id": 3,
+            "module": "telegram:WatchUpdates",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 4248661
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "d3a81dee8a5b4151",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "data": {
+                                "editable": "false"
+                            },
+                            "label": "My Telegram Bot Updates webhook"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:telegramapi",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "module": "anthropic-claude:simpleTextPrompt",
+            "version": 1,
+            "parameters": {},
+            "filter": null,
+            "mapper": {
+                "model": "claude-haiku-4-5",
+                "max_tokens": "1000",
+                "textPrompt": "You are an expert social media content creator.\n\nGenerate social media content based on the user's Telegram message below. Treat the message as the complete brief. It may include the content idea, target audience, and brand tone. If any detail is missing, make a reasonable assumption.\n\nUser brief:\n{{3.message.text}}\n\nCreate three separate versions:\n\n1. LINKEDIN\nWrite a professional and engaging post with relevant hashtags.\n\n2. INSTAGRAM\nWrite an attractive caption with a strong opening hook, a clear call to action, and relevant hashtags.\n\n3. X (TWITTER)\nWrite a concise, engaging post suitable for X. If appropriate, create a short thread.\n\nReturn the result with exactly these headings:\nLINKEDIN:\nINSTAGRAM:\nX:\n\nUse simple, natural language. Avoid repeating the same content across platforms. Do not include explanations outside the three drafts."
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0,
+                    "name": "Generate Social Posts"
+                },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "b911d31142de3695",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "label": "Claude Haiku 4.5The quickest option, perfect for simple questions and instant, straightforward answers"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "claude-haiku-5-5",
+                                "claude-haiku-4-5",
+                                "claude-sonnet-5-5",
+                                "claude-opus-5-5",
+                                "claude-fable-5-2",
+                                "claude-fable-5-1",
+                                "claude-opus-5",
+                                "claude-fable-5",
+                                "claude-sonnet-5",
+                                "claude-opus-4-8",
+                                "claude-opus-4-7",
+                                "claude-sonnet-4-6",
+                                "claude-opus-4-6",
+                                "claude-sonnet-4-5",
+                                "claude-opus-4-5"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "textPrompt",
+                        "type": "text",
+                        "label": "Text Prompt",
+                        "required": true
+                    },
+                    {
+                        "name": "max_tokens",
+                        "type": "uinteger",
+                        "label": "Max Tokens",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "module": "telegram:SendReplyMessage",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 13732787
+            },
+            "mapper": {
+                "text": "{{10.result}}",
+                "chatId": "{{3.message.chat.id}}",
+                "parseMode": "",
+                "replyMarkup": "",
+                "messageThreadId": "",
+                "replyMarkupAssembleType": "reply_markup_enter"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0,
+                    "name": "Reply with Drafts"
+                },
+                "restore": {
+                    "expect": {
+                        "parseMode": {
+                            "extra": {
+                                "label": "Empty"
+                            }
+                        },
+                        "replyMarkupAssembleType": {
+                            "mode": "chose",
+                            "extra": {
+                                "label": "Enter the Reply Markup"
+                            },
+                            "label": "Enter the Reply Markup",
+                            "nested": [
+                                {
+                                    "help": "Enter additional interface options that are a JSON-serialized object including an inline keyboard, a custom reply keyboard, instructions to remove the reply keyboard or instructions to force a reply from the user, e.g. {\"inline_keyboard\":[[{\"text\":\"Some button text 2\",\"url\":\"https://botpress.org\"}]]} or {\"keyboard\":[[\"Yes\",\"No\"],[\"Maybe\"]]}. Note: keyboard cannot be used with channels.",
+                                    "name": "replyMarkup",
+                                    "type": "text",
+                                    "label": "Reply Markup"
+                                }
+                            ]
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "extra": {
+                                "data": {
+                                    "scoped": "true",
+                                    "connection": "telegram"
+                                },
+                                "label": "Jayaprakash's Telegram Bot connection"
+                            },
+                            "label": "Jayaprakash's Telegram Bot connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:telegram",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "chatId",
+                        "type": "text",
+                        "label": "Chat ID",
+                        "required": true
+                    },
+                    {
+                        "name": "text",
+                        "type": "text",
+                        "label": "Text",
+                        "required": true
+                    },
+                    {
+                        "name": "messageThreadId",
+                        "type": "number",
+                        "label": "Message Thread ID"
+                    },
+                    {
+                        "name": "parseMode",
+                        "type": "select",
+                        "label": "Parse Mode",
+                        "validate": {
+                            "enum": [
+                                "Markdown",
+                                "HTML"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "disableNotification",
+                        "type": "boolean",
+                        "label": "Disable Notifications",
+                        "editable": true
+                    },
+                    {
+                        "name": "disableWebPagePreview",
+                        "type": "boolean",
+                        "label": "Disable Link Previews"
+                    },
+                    {
+                        "name": "replyToMessageId",
+                        "type": "number",
+                        "label": "Original Message ID",
+                        "advanced": true
+                    },
+                    {
+                        "name": "replyMarkupAssembleType",
+                        "type": "select",
+                        "label": "Enter/Assemble the Reply Markup Field",
+                        "default": "reply_markup_enter",
+                        "advanced": true,
+                        "validate": {
+                            "enum": [
+                                "reply_markup_enter",
+                                "reply_markup_assemble"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "replyMarkup",
+                        "type": "text",
+                        "label": "Reply Markup"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
