@@ -6,17 +6,17 @@
             "module": "telegram:WatchUpdates",
             "version": 1,
             "parameters": {
-                "__IMTHOOK__": 4248661
+                "__IMTHOOK__": 4277366
             },
             "mapper": {},
             "metadata": {
-                "designer": { 
+                "designer": {
                     "x": 0,
                     "y": 0
                 },
                 "setupValidation": {
                     "version": 1,
-                    "configuration": "d3a81dee8a5b4151",
+                    "configuration": "1822ae34103db315",
                     "result": {
                         "valid": true,
                         "fields": []
@@ -25,10 +25,10 @@
                 "restore": {
                     "parameters": {
                         "__IMTHOOK__": {
+                            "label": "My Telegram Bot Updates webhook",
                             "data": {
                                 "editable": "false"
-                            },
-                            "label": "My Telegram Bot Updates webhook"
+                            }
                         }
                     }
                 },
@@ -126,7 +126,7 @@
                 "text": "{{10.result}}",
                 "chatId": "{{3.message.chat.id}}",
                 "parseMode": "",
-                "replyMarkup": "",
+                "replyMarkup": "{\"inline_keyboard\":[[{\"text\":\"Approve\",\"callback_data\":\"APPROVE\"},{\"text\":\"Reject\",\"callback_data\":\"REJECT\"},{\"text\":\"Regenerate\",\"callback_data\":\"REGENERATE\"}]]}",
                 "messageThreadId": "",
                 "replyMarkupAssembleType": "reply_markup_enter"
             },
@@ -136,18 +136,23 @@
                     "y": 0,
                     "name": "Reply with Drafts"
                 },
+                "setupValidation": {
+                    "version": 1,
+                    "configuration": "d399215ebd08c71a",
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    }
+                },
                 "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "mode": "edit"
+                        }
+                    },
                     "expect": {
-                        "parseMode": {
-                            "extra": {
-                                "label": "Empty"
-                            }
-                        },
                         "replyMarkupAssembleType": {
                             "mode": "chose",
-                            "extra": {
-                                "label": "Enter the Reply Markup"
-                            },
                             "label": "Enter the Reply Markup",
                             "nested": [
                                 {
@@ -157,18 +162,6 @@
                                     "label": "Reply Markup"
                                 }
                             ]
-                        }
-                    },
-                    "parameters": {
-                        "__IMTCONN__": {
-                            "extra": {
-                                "data": {
-                                    "scoped": "true",
-                                    "connection": "telegram"
-                                },
-                                "label": "Jayaprakash's Telegram Bot connection"
-                            },
-                            "label": "Jayaprakash's Telegram Bot connection"
                         }
                     }
                 },
