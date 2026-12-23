@@ -1,31 +1,29 @@
-# 🚀 Social Media Content Pipeline
+# Social Media Content Pipeline
 
-An AI-powered social media content automation system built using **Make.com, Anthropic Claude, Telegram Bot, Google Sheets, and Google Calendar**.
+An AI-powered social media content automation project built using Make.com, Anthropic Claude, Telegram Bot, Google Sheets, and Google Calendar.
 
-The project automates social media content generation, draft management, approval, rejection, regeneration, and scheduling through a simple Telegram-based workflow.
+The system automates social media content generation, draft review, approval, rejection, regeneration, and scheduling.
 
-## 📌 Project Overview
+## 1. What Does This Project Do?
 
-Creating social media content for multiple platforms requires time, creativity, and consistent effort.
+Managing content across multiple social media platforms requires time and effort.
 
-This project simplifies that process by using Anthropic Claude to generate platform-specific content and Make.com to automate the entire workflow.
+This project simplifies the process by allowing users to submit a content idea through Telegram. Anthropic Claude generates platform-specific drafts, which are sent back to the user for review.
 
-Users can submit a content idea through Telegram, receive AI-generated drafts, review them, and choose whether to approve, reject, or regenerate the content.
+The user can approve, reject, or request revisions. Approved content is recorded and scheduled using Google Calendar.
 
-Approved content is scheduled through Google Calendar, while Google Sheets maintains the content records.
+### Key Features
 
-## 🎯 Key Features
+- Generate LinkedIn posts, Twitter/X threads, and Instagram captions.
+- AI-powered content generation using Anthropic Claude.
+- Submit content ideas through Telegram.
+- Review and approve generated drafts.
+- Regenerate content using custom revision instructions.
+- Store content records in Google Sheets.
+- Schedule approved content in Google Calendar.
+- Automate the complete workflow using Make.com.
 
-- **AI Content Generation:** Generate social media content using Anthropic Claude.
-- **Multi-Platform Drafts:** Create content for LinkedIn, Twitter/X, and Instagram.
-- **Telegram Integration:** Submit content ideas and receive generated drafts through Telegram.
-- **Content Approval:** Approve or reject generated content directly through Telegram.
-- **Content Regeneration:** Improve existing drafts using additional instructions.
-- **Google Sheets Integration:** Store and update content records.
-- **Google Calendar Scheduling:** Schedule approved content using calendar events.
-- **Automated Workflow:** Connect all services using Make.com.
-
-## 🛠️ Technology Stack
+## 2. Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -36,64 +34,155 @@ Approved content is scheduled through Google Calendar, while Google Sheets maint
 | Google Calendar | Content scheduling |
 | JSON | Structured AI response processing |
 
-## 🏗️ System Architecture
+## 3. AI Model Used and Why
+
+**AI Provider:** Anthropic
+
+**AI Model:** Claude (the specific model version selected in the Make.com Anthropic module).
+
+### Why Anthropic Claude?
+
+Claude is used because it can:
+- Understand natural-language content instructions.
+- Generate structured, platform-specific content.
+- Adapt writing tone to different target audiences.
+- Follow revision instructions.
+- Return structured JSON responses for automation.
+
+The same Claude provider is used for both initial content generation and regeneration.
+
+No OpenAI or Gemini models are used.
+
+> Update this section with the exact Claude model name displayed in your Make.com module before publishing the repository.
+
+## 4. System Architecture
 
 ```text
-              USER
-                |
-                v
-          TELEGRAM BOT
-                |
-                v
-       RECEIVE CONTENT IDEA
-                |
-                v
-         ANTHROPIC CLAUDE
-                |
-                v
-        GENERATE 3 DRAFTS
-                |
-                v
-           PARSE JSON
-                |
-                v
-          GOOGLE SHEETS
-                |
-                v
-        SEND DRAFTS TO USER
-                |
-                v
-         USER DECISION
-                |
-                v
-          APPROVAL ROUTER
-          /      |       \
-         /       |        \
-        v        v         v
-     APPROVE   REJECT   REGENERATE
-        |        |         |
-        v        v         v
-     UPDATE   UPDATE    CLAUDE AI
-     SHEETS   SHEETS       |
-        |        |         v
-        v        v      UPDATE ROW
-     GOOGLE   TELEGRAM     |
-    CALENDAR  CONFIRM     v
-        |              TELEGRAM
-        v              NEW DRAFTS
-     TELEGRAM
-    CONFIRMATION
+             TELEGRAM BOT
+                   |
+                   v
+           RECEIVE CONTENT IDEA
+                   |
+                   v
+            ANTHROPIC CLAUDE
+                   |
+                   v
+           GENERATE 3 DRAFTS
+                   |
+                   v
+               PARSE JSON
+                   |
+                   v
+             GOOGLE SHEETS
+                   |
+                   v
+           SEND DRAFTS TO USER
+                   |
+                   v
+              USER DECISION
+                   |
+                   v
+           APPROVAL PROCESSING
+              /     |      \
+             /      |       \
+        APPROVE   REJECT   REGENERATE
+           |        |         |
+           v        v         v
+       UPDATE     UPDATE    CLAUDE
+       SHEETS     SHEETS      |
+           |        |         v
+           v        v      UPDATE ROW
+       GOOGLE    TELEGRAM     |
+      CALENDAR   MESSAGE      v
+           |              TELEGRAM
+           v              NEW DRAFTS
+       TELEGRAM
+      CONFIRMATION
 ```
 
-*Note: This represents the logical workflow. In Make.com, a new Telegram message starts a new trigger execution. The decision-processing architecture must be configured to receive that message correctly.*
+The diagram represents the logical business process. In the actual Make.com implementation, each incoming Telegram message starts a new trigger execution, so the decision-processing flow must correctly receive subsequent user messages.
 
-## ⚙️ How It Works
+## 5. How to Run the Project
 
-### 1. Submit a Content Idea
+### Prerequisites
 
-The user sends a content brief through Telegram.
+Before starting, you need:
 
-Example:
+- A Make.com account.
+- An Anthropic account with access to Claude.
+- A Telegram account and bot created using BotFather.
+- A Google account.
+- A Google Sheets spreadsheet.
+- A Google Calendar.
+
+### Step 1: Set Up Telegram Bot
+
+1. Open Telegram.
+2. Search for BotFather.
+3. Create a new bot using `/newbot`.
+4. Copy the bot token securely.
+5. Connect the bot to Make.com.
+
+### Step 2: Configure Anthropic Claude
+
+1. Create or access your Anthropic account.
+2. Set up the required API access.
+3. Connect Anthropic Claude to Make.com.
+4. Select the Claude model.
+5. Configure the content generation prompt.
+
+### Step 3: Set Up Google Sheets
+
+Create a spreadsheet named:
+
+`Social Media Content Pipeline`
+
+Create a worksheet named:
+
+`Content Records`
+
+Add these columns:
+
+- Brief_ID
+- Chat_ID
+- Content_Idea
+- Target_Audience
+- Brand_Tone
+- LinkedIn_Draft
+- Twitter_Thread
+- Instagram_Caption
+- Approval_Status
+- Created_At
+- Scheduled_Date
+
+### Step 4: Connect Google Calendar
+
+1. Connect your Google account to Make.com.
+2. Select the required calendar.
+3. Configure the event title, date, time, and description.
+4. Ensure calendar events are created only for approved content.
+
+### Step 5: Configure Make.com Workflow
+
+Configure the existing modules:
+
+1. Telegram – Watch Updates
+2. Anthropic Claude – Generate Drafts
+3. JSON – Parse Drafts
+4. Google Sheets – Add a Row
+5. Telegram – Send Drafts
+6. Google Sheets – Search Rows
+7. Router – Approval Decision
+8. Google Sheets – Update a Row
+9. Google Calendar – Create an Event
+10. Anthropic Claude – Regenerate Drafts
+11. Telegram – Send Confirmation
+
+Configure the incoming Telegram decision handling so that approval, rejection, and regeneration messages are processed by a new trigger execution.
+
+### Step 6: Test the Workflow
+
+Send a sample content brief through Telegram:
 
 ```text
 IDEA: Productivity tips for small business owners
@@ -103,178 +192,113 @@ AUDIENCE: Small business owners
 TONE: Professional and engaging
 ```
 
-### 2. Generate Social Media Drafts
+Check that:
 
-Anthropic Claude processes the content brief and generates three platform-specific drafts:
+- Claude generates all three drafts.
+- JSON parsing extracts the generated content.
+- Google Sheets stores the drafts.
+- Telegram sends the generated drafts.
 
-- LinkedIn post
-- Twitter/X thread
-- Instagram caption
-
-### 3. Parse and Store Drafts
-
-The generated response is processed into structured JSON.
-
-Google Sheets stores the content details, including:
-
-- Brief ID
-- Content idea
-- Target audience
-- Brand tone
-- LinkedIn draft
-- Twitter/X thread
-- Instagram caption
-- Approval status
-- Creation date
-
-Each content idea is stored as one record.
-
-### 4. Send Drafts Through Telegram
-
-The generated drafts are sent to the user's Telegram chat.
-
-The user receives three options:
+Then test:
 
 ```text
 APPROVE BR001
+```
 
+```text
 REJECT BR001
+```
 
+```text
 REGENERATE BR001 Make it shorter and more engaging.
 ```
 
-### 5. Approval Process
+Verify that each decision performs the correct action.
 
-**APPROVE**
+### Step 7: Activate the Scenario
 
-- Update the existing Google Sheets record.
-- Change the status to APPROVED.
-- Create a Google Calendar event.
-- Send an approval confirmation through Telegram.
+After successful testing and verification, activate the configured Make.com scenario or scenarios.
 
-**REJECT**
+## 6. Environment Variables and Credentials
 
-- Update the existing Google Sheets record.
-- Change the status to REJECTED.
-- Send a rejection confirmation through Telegram.
+This project uses Make.com cloud integrations and native service connections.
 
-**REGENERATE**
+**A traditional `.env` file is not required.**
 
-- Retrieve the original content brief.
-- Send previous drafts and revision instructions to Claude.
-- Generate improved drafts.
-- Update the same Google Sheets record.
-- Send the revised drafts through Telegram.
+Credentials are managed through Make.com connections rather than hardcoded in the workflow.
 
-The regeneration process can be repeated until the user approves or rejects the content.
-
-## 📊 Google Sheets Structure
-
-The project uses Google Sheets as its persistent storage.
-
-| Column | Description |
+| Credential / Setting | Purpose |
 |---|---|
-| Brief_ID | Unique content identifier |
-| Chat_ID | Telegram chat identifier |
-| Content_Idea | Original content idea |
-| Target_Audience | Intended audience |
-| Brand_Tone | Preferred writing tone |
-| LinkedIn_Draft | Generated LinkedIn content |
-| Twitter_Thread | Generated Twitter/X content |
-| Instagram_Caption | Generated Instagram content |
-| Approval_Status | PENDING / APPROVED / REJECTED |
-| Created_At | Record creation timestamp |
-| Scheduled_Date | Planned scheduling date |
+| Telegram Bot Token | Connect Telegram Bot |
+| Anthropic API Key | Authenticate Claude access |
+| Google OAuth Connection | Access Google Sheets |
+| Google Calendar OAuth Connection | Create calendar events |
+| Claude Model Selection | Specify the AI model |
 
-Regeneration updates the existing record instead of creating a new content record.
+### Security Notes
 
-## 🔄 Workflow Components
+- Never upload Telegram bot tokens to GitHub.
+- Never publish Anthropic API keys.
+- Do not share Google OAuth credentials.
+- Use Make.com's secure connection management.
+- Keep sensitive values out of workflow screenshots and exported files.
 
-| Module | Responsibility |
+## 7. Google Sheets Data Management
+
+Each content idea is stored as one record.
+
+Example:
+
+| Brief_ID | Content Idea | Approval Status |
+|---|---|---|
+| BR001 | Productivity tips | PENDING |
+| BR002 | Business automation | APPROVED |
+| BR003 | Digital marketing | REJECTED |
+
+When content is regenerated, the existing record is updated instead of creating a duplicate row.
+
+## 8. Project Workflow
+
+### Content Generation
+Telegram → Claude → JSON Parser → Google Sheets → Telegram
+
+### Approval
+Find Existing Record → Update Google Sheets → Google Calendar → Telegram Confirmation
+
+### Rejection
+Find Existing Record → Update Google Sheets → Telegram Confirmation
+
+### Regeneration
+Find Existing Record → Claude → JSON Parser → Update Existing Row → Telegram
+
+## 9. Future Enhancements
+
+- Automated social media publishing.
+- Additional social media platform support.
+- Content performance analytics.
+- Multilingual content generation.
+- Automated hashtag recommendations.
+- Content performance dashboard.
+
+## 10. Project Information
+
+| Field | Details |
 |---|---|
-| Telegram – Watch Updates | Receive user messages |
-| Anthropic Claude | Generate and regenerate drafts |
-| JSON – Parse JSON | Extract structured content |
-| Google Sheets – Add a Row | Store new drafts |
-| Google Sheets – Search Rows | Retrieve existing drafts |
-| Google Sheets – Update a Row | Update approval and draft details |
-| Make.com Router | Route approval decisions |
-| Google Calendar – Create Event | Schedule approved content |
-| Telegram – Send Message | Deliver drafts and confirmations |
+| Project Name | Social Media Content Pipeline |
+| Category | AI Automation |
+| Automation Platform | Make.com |
+| AI Provider | Anthropic Claude |
+| Messaging Platform | Telegram |
+| Storage | Google Sheets |
+| Scheduling | Google Calendar |
+| Project Status | Development |
 
-## 🔑 Configuration Requirements
+## Conclusion
 
-Before running the automation, configure:
+The Social Media Content Pipeline demonstrates how AI and workflow automation can simplify social media content management.
 
-1. Telegram Bot connection.
-2. Anthropic Claude connection.
-3. Google Sheets connection.
-4. Google Calendar connection.
-5. Claude generation and regeneration prompts.
-6. JSON parsing structure.
-7. Google Sheets field mappings.
-8. Telegram Chat ID mappings.
-9. Approval Router filters.
-10. Google Calendar event details.
-
-## 📁 Project Structure
-
-```text
-Social-Media-Content-Pipeline/
-│
-├── README.md
-│
-├── workflow/
-│   ├── social-media-content-pipeline.json
-│   └── workflow-screenshots/
-│
-├── prompts/
-│   ├── generate-drafts.md
-│   └── regenerate-drafts.md
-│
-└── documentation/
-    └── system-architecture.md
-```
-
-*Suggested repository structure. Export and add your actual Make.com blueprint and documentation files when available. Never upload API keys, bot tokens, or credentials.*
-
-## 🔒 Security Considerations
-
-- Keep Telegram Bot tokens private.
-- Never commit Anthropic API credentials.
-- Protect Google account credentials.
-- Use environment or platform-managed credential storage.
-- Avoid publishing private user content or chat identifiers.
-
-## 🚀 Future Enhancements
-
-- Support additional social media platforms.
-- Add scheduled publishing integrations.
-- Introduce content performance analytics.
-- Add multilingual content generation.
-- Generate platform-specific hashtags automatically.
-- Build a content performance dashboard.
-
-## 🎓 Project Objective
-
-The main objective of this project is to demonstrate how AI-powered content generation and no-code workflow automation can simplify social media content management.
-
-It combines AI, messaging platforms, cloud-based spreadsheets, and calendar automation into one integrated workflow.
-
-## 👨‍💻 Project Information
-
-**Project Name:** Social Media Content Pipeline
-
-**Category:** AI Automation / Workflow Automation
-
-**Automation Platform:** Make.com
-
-**AI Provider:** Anthropic Claude
-
-**Integrations:** Telegram, Google Sheets, Google Calendar
-
-**Project Status:** Development and configuration
+By combining Anthropic Claude with Make.com and Google integrations, the project provides an automated process for generating, reviewing, managing, and scheduling social media content.
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star.
+**Developed as an AI-powered workflow automation project.**
